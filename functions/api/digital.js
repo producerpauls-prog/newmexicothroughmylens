@@ -1,4 +1,4 @@
-const PRICE=1900;
+const PRICE=2500;
 const ORIGIN='https://newmexicothroughmylens.com';
 const ID=/^NM-\d{3,9}$/;
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
