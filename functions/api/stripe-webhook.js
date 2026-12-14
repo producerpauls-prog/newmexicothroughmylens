@@ -13,7 +13,6 @@ const DEFAULT_PRINT_ELIGIBILITY_URL = 'https://raw.githubusercontent.com/produce
 export async function onRequestPost(context) {
   const { request, env } = context;
   if (!env.STRIPE_WEBHOOK_SECRET) return text('STRIPE_WEBHOOK_SECRET is not configured', 500);
-  if (!env.PRODIGI_API_KEY) return text('PRODIGI_API_KEY is not configured', 500);
 
   const raw = await request.text();
   const signature = request.headers.get('stripe-signature') || '';
@@ -26,6 +25,8 @@ export async function onRequestPost(context) {
   if (event.livemode !== true) return text('Non-live event ignored', 200);
 
   const session = event.data?.object || {};
+  if (session.metadata?.purpose === 'nm-digital-personal-v1') return text('Digital purchase; no print fulfillment', 200);
+  if (!env.PRODIGI_API_KEY) return text('PRODIGI_API_KEY is not configured', 500);
   if (session.livemode !== true) return text('Non-live session ignored', 200);
   if (session.payment_status !== 'paid') return text('not paid', 200);
   const photoNumber = getPhotoNumber(session);
