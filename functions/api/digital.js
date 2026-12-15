@@ -17,9 +17,22 @@ export async function onRequestGet({request,env}){
   if(!env.DIGITAL_ASSETS)return json({comments:[]});
   const list=await env.DIGITAL_ASSETS.list({prefix:'comments/approved/',limit:100});
   const comments=await Promise.all(list.objects.map(async o=>{try{return await (await env.DIGITAL_ASSETS.get(o.key)).json()}catch{return null}}));
-  return json({comments:comments.filter(Boolean)});
+  return json({accepting:env.COMMENTS_ENABLED==='true',comments:comments.filter(Boolean)});
  }
- if(action!=='download'||!enabled(env))return json({error:'Unavailable'},503);
+ if(action==='recent'){
+  const orders=[];
+  if(env.DIGITAL_ASSETS){
+   const cookies=(request.headers.get('Cookie')||'').split(';').map(v=>v.trim().match(/^nm_dl_([a-f0-9-]{36})=([a-f0-9-]{36})$/)).filter(Boolean).slice(-20);
+   for(const [,purchase,secret] of cookies){
+    const entry=await env.DIGITAL_ASSETS.get('orders/'+purchase+'.json');
+    if(!entry)continue;
+    const record=await entry.json();
+    if(record.owner===await sha(secret)&&record.session&&ID.test(record.photo))orders.push({photo:record.photo,session:record.session});
+   }
+  }
+  return json({orders});
+ }
+ if(action!=='download'||!env.DIGITAL_ASSETS||!env.STRIPE_SECRET_KEY)return json({error:'Unavailable'},503);
  const sid=u.searchParams.get('session_id')||'';
  if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid))return json({error:'Invalid session'},400);
  const res=await stripe(env,'checkout/sessions/'+encodeURIComponent(sid)+'?expand[]=payment_intent.latest_charge');
