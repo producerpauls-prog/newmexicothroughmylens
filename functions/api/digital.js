@@ -5,8 +5,26 @@ const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control
 const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 const stripe=async(env,path,init={})=>fetch('https://api.stripe.com/v1/'+path,{...init,headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,...init.headers}});
 const enabled=env=>env.DIGITAL_ENABLED!=='false'&&/^([rs]k)_live_/.test(env.STRIPE_SECRET_KEY)&&env.DIGITAL_ASSETS&&env.STRIPE_SECRET_KEY;
-// Snapshot of published main-gallery IDs. Figure studies are separate.
-const available=["NM-001","NM-006","NM-007","NM-008","NM-009","NM-010","NM-011","NM-012","NM-013","NM-014","NM-015","NM-016","NM-017","NM-018","NM-019","NM-020","NM-021","NM-022","NM-023","NM-024","NM-026","NM-027","NM-028","NM-029","NM-030","NM-031","NM-032","NM-033","NM-034","NM-035","NM-036","NM-037","NM-038","NM-039","NM-040","NM-041","NM-042","NM-043","NM-044","NM-045","NM-046","NM-047","NM-048","NM-050","NM-051","NM-052","NM-053","NM-054","NM-055","NM-056","NM-057","NM-058","NM-059","NM-060","NM-061","NM-062","NM-063","NM-064","NM-065","NM-066","NM-067","NM-068","NM-069","NM-070","NM-071","NM-072","NM-073","NM-074","NM-075","NM-076","NM-077","NM-078","NM-079","NM-080","NM-081","NM-082","NM-083","NM-084","NM-085","NM-086","NM-087","NM-088","NM-089","NM-090","NM-091","NM-092","NM-093","NM-094","NM-095","NM-096","NM-097"];
+// Existing gallery predates automated uploads. Read both catalogs from this deployment.
+const original=["NM-001","NM-006","NM-007","NM-008","NM-009","NM-010","NM-011","NM-012","NM-013","NM-014","NM-015","NM-016","NM-017","NM-018","NM-019","NM-020","NM-021","NM-022","NM-023","NM-024","NM-026","NM-027","NM-028","NM-029","NM-030","NM-031","NM-032","NM-033","NM-034","NM-035","NM-036","NM-037","NM-038","NM-039","NM-040","NM-041","NM-042","NM-043","NM-044","NM-045","NM-046","NM-047"];
+async function catalogIds(env){
+ const read=async path=>{
+  const response=await env.ASSETS.fetch(new Request(ORIGIN+'/'+path));
+  if(!response.ok)throw Error('Catalog unavailable');
+  const {photos}=await response.json();
+  if(!Array.isArray(photos))throw Error('Invalid catalog');
+  return photos;
+ };
+ const [uploads,figures]=await Promise.all([read('photos.json'),read('figure-studies.json')]);
+ const blocked=new Set(['NM-002','NM-025','NM-049',...figures.map(p=>String(p.id).toUpperCase())]);
+ const ids=new Set(original);
+ for(const p of uploads){
+  const id=String(p.id).toUpperCase();
+  if(p.published!==true||p.adultConsentConfirmed||p.figureStudy||p.digitalSalesAuthorized===false)blocked.add(id);
+  else if(ID.test(id))ids.add(id);
+ }
+ return [...ids].filter(id=>!blocked.has(id)).sort((a,b)=>Number(a.slice(3))-Number(b.slice(3)));
+}
 async function prepare(env,id){
  const bucket=env.DIGITAL_ASSETS;
  const existing=await bucket.head(key(id));
@@ -24,6 +42,7 @@ export async function onRequestGet({request,env}){
  if(action==='catalog'){
   if(!enabled(env))return json({enabled:false,photos:[]});
   if(u.origin!==ORIGIN)return json({enabled:false,photos:[]});
+  const available=await catalogIds(env);
   const stored=await env.DIGITAL_ASSETS.list({prefix:'digital/',limit:1000});
   const ready=new Set(stored.objects.filter(o=>o.size>=10000).map(o=>o.key));
   const offset=Number(u.searchParams.get('offset')||0);
@@ -89,6 +108,7 @@ export async function onRequestPost({request,env}){
  }
  if(data.action!=='checkout'||!enabled(env))return json({error:'Downloads are not available yet'},503);
  const id=String(data.photo||'');
+ const available=await catalogIds(env);
  if(!available.includes(id)||data.acceptLicense!==true||!await env.DIGITAL_ASSETS.head(key(id)))return json({error:'Photo unavailable or license not accepted'},400);
  const purchase=String(data.purchase||''),secret=String(data.secret||'');
  if(!/^[a-f0-9-]{36}$/.test(purchase)||! /^[a-f0-9-]{36}$/.test(secret))return json({error:'Invalid order'},400);
