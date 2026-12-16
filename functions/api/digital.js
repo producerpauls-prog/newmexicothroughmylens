@@ -4,20 +4,32 @@ const ID=/^NM-\d{3,9}$/;
 const json=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 const stripe=async(env,path,init={})=>fetch('https://api.stripe.com/v1/'+path,{...init,headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY,...init.headers}});
-const enabled=env=>env.DIGITAL_ENABLED==='true'&&env.DIGITAL_ASSETS&&env.STRIPE_SECRET_KEY;
+const enabled=env=>env.DIGITAL_ENABLED!=='false'&&/^([rs]k)_live_/.test(env.STRIPE_SECRET_KEY)&&env.DIGITAL_ASSETS&&env.STRIPE_SECRET_KEY;
+const available=['NM-001','NM-020','NM-021','NM-022','NM-023'];
+async function prepare(env,id){
+ const bucket=env.DIGITAL_ASSETS;
+ if(await bucket.head(key(id)))return true;
+ const r=await env.ASSETS.fetch(new Request(ORIGIN+'/print-assets/'+id+'.jpg'));
+ if(!r.ok||!r.headers.get('Content-Type')?.startsWith('image/jpeg'))return false;
+ const bytes=new Uint8Array(await r.arrayBuffer());
+ if(bytes.length<10000||bytes[0]!==255||bytes[1]!==216||bytes.at(-2)!==255||bytes.at(-1)!==217)return false;
+ await bucket.put(key(id),bytes,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'image/jpeg'}});
+ return (await bucket.head(key(id)))?.size===bytes.length;
+}
 const key=id=>'digital/'+id+'.jpg';
 export async function onRequestGet({request,env}){
  const u=new URL(request.url), action=u.searchParams.get('action');
  if(action==='catalog'){
   if(!enabled(env))return json({enabled:false,photos:[]});
-  const list=await env.DIGITAL_ASSETS.list({prefix:'digital/',limit:1000});
-  return json({enabled:true,photos:list.objects.map(o=>o.key.match(/^digital\/(NM-\d{3,9})\.jpg$/)?.[1]).filter(Boolean)});
+  if(u.origin!==ORIGIN)return json({enabled:false,photos:[]});
+  const ready=await Promise.all(available.map(id=>prepare(env,id).catch(()=>false)));
+  return json({enabled:true,photos:available.filter((_,i)=>ready[i])});
  }
  if(action==='comments'){
   if(!env.DIGITAL_ASSETS)return json({comments:[]});
   const list=await env.DIGITAL_ASSETS.list({prefix:'comments/approved/',limit:100});
   const comments=await Promise.all(list.objects.map(async o=>{try{return await (await env.DIGITAL_ASSETS.get(o.key)).json()}catch{return null}}));
-  return json({accepting:env.COMMENTS_ENABLED==='true',comments:comments.filter(Boolean)});
+  return json({accepting:env.COMMENTS_ENABLED!=='false',comments:comments.filter(Boolean)});
  }
  if(action==='recent'){
   const orders=[];
@@ -53,15 +65,17 @@ export async function onRequestPost({request,env}){
  if(Number(request.headers.get('Content-Length')||0)>4096)return json({error:'Too large'},413);
  let data;try{const body=await request.text();if(body.length>4096)return json({error:'Too large'},413);data=JSON.parse(body)}catch{return json({error:'Invalid request'},400)}
  if(data.action==='comment'){
-  if(!env.DIGITAL_ASSETS||env.COMMENTS_ENABLED!=='true')return json({error:'Comments are unavailable'},503);
+  if(!env.DIGITAL_ASSETS||env.COMMENTS_ENABLED==='false')return json({error:'Comments are unavailable'},503);
   const name=String(data.name||'').trim(), comment=String(data.comment||'').trim();
   if(data.website||name.length<1||name.length>60||comment.length<3||comment.length>500)return json({error:'Check your name and comment'},400);
-  const id=crypto.randomUUID();await env.DIGITAL_ASSETS.put('comments/pending/'+id+'.json',JSON.stringify({name,comment,createdAt:new Date().toISOString()}));
+  const id=await sha(env.STRIPE_SECRET_KEY+'|'+request.headers.get('CF-Connecting-IP')+'|'+Math.floor(Date.now()/600000));
+  const saved=await env.DIGITAL_ASSETS.put('comments/pending/'+id+'.json',JSON.stringify({name,comment,createdAt:new Date().toISOString()}),{onlyIf:{etagDoesNotMatch:'*'}});
+  if(!saved)return json({error:'Please wait ten minutes between comments.'},429);
   return json({message:'Thank you! Your comment is awaiting review.'},201);
  }
  if(data.action!=='checkout'||!enabled(env))return json({error:'Downloads are not available yet'},503);
  const id=String(data.photo||'');
- if(!ID.test(id)||data.acceptLicense!==true||!await env.DIGITAL_ASSETS.head(key(id)))return json({error:'Photo unavailable or license not accepted'},400);
+ if(!available.includes(id)||data.acceptLicense!==true||!await env.DIGITAL_ASSETS.head(key(id)))return json({error:'Photo unavailable or license not accepted'},400);
  const purchase=String(data.purchase||''),secret=String(data.secret||'');
  if(!/^[a-f0-9-]{36}$/.test(purchase)||! /^[a-f0-9-]{36}$/.test(secret))return json({error:'Invalid order'},400);
  const owner=await sha(secret);
@@ -69,10 +83,15 @@ export async function onRequestPost({request,env}){
  const existing=await env.DIGITAL_ASSETS.get(orderKey);
  if(existing){const record=await existing.json();if(record.owner!==owner||record.photo!==id)return json({error:'Order conflict'},409);}
  else await env.DIGITAL_ASSETS.put(orderKey,JSON.stringify({owner,photo:id}));
- const params=new URLSearchParams({mode:'payment',success_url:ORIGIN+'/downloads.html?session_id={CHECKOUT_SESSION_ID}',cancel_url:ORIGIN+'/downloads.html','line_items[0][price_data][currency]':'usd','line_items[0][price_data][unit_amount]':String(PRICE),'line_items[0][price_data][product_data][name]':'Personal-use digital photograph '+id,'line_items[0][quantity]':'1','metadata[kind]':'digital-v1','metadata[photo]':id,'metadata[purchase]':purchase,'metadata[owner]':owner});
+ const params=new URLSearchParams({mode:'payment',success_url:ORIGIN+'/downloads?session_id={CHECKOUT_SESSION_ID}',cancel_url:ORIGIN+'/downloads','line_items[0][price_data][currency]':'usd','line_items[0][price_data][unit_amount]':String(PRICE),'line_items[0][price_data][product_data][name]':'Personal-use digital photograph '+id,'line_items[0][quantity]':'1','metadata[kind]':'digital-v1','metadata[photo]':id,'metadata[purchase]':purchase,'metadata[owner]':owner});
  const response=await stripe(env,'checkout/sessions',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Idempotency-Key':'digital-'+purchase},body:params});
  if(!response.ok)return json({error:'Checkout unavailable; please retry'},502);
  const session=await response.json();
+ if(!session.url||!session.id?.startsWith('cs_live_'))return json({error:'Please start a new checkout.'},409);
+ const check=await stripe(env,'checkout/sessions/'+encodeURIComponent(session.id)+'?expand[]=payment_intent.latest_charge');
+ if(!check.ok)return json({error:'Payment verification unavailable.'},503);
+ const verified=await check.json();
+ if(verified.metadata?.owner!==owner||verified.metadata?.photo!==id||verified.amount_total!==PRICE||verified.currency!=='usd'||verified.status!=='open')return json({error:'Could not confirm checkout details.'},503);
  await env.DIGITAL_ASSETS.put(orderKey,JSON.stringify({owner,photo:id,session:session.id}));
  return Response.json({url:session.url},{headers:{'Cache-Control':'no-store','Set-Cookie':'nm_dl_'+purchase+'='+secret+'; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax; Path=/api/digital'}});
 }
