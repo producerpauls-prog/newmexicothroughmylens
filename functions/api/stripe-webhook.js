@@ -28,6 +28,7 @@ export async function onRequestPost(context) {
   const session = event.data?.object || {};
   if (session.livemode !== true) return text('Non-live session ignored', 200);
   if (session.payment_status !== 'paid') return text('not paid', 200);
+  if (session.metadata?.kind === 'digital-v1') return text('Digital purchase: no print fulfillment', 200);
   const photoNumber = getPhotoNumber(session);
   if (!photoNumber) return text('No Photo Number; manual fulfillment required', 200);
   const paidSize = PRICE_TO_SIZE[session.amount_subtotal];
