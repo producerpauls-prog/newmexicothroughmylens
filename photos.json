@@ -350,6 +350,20 @@
       "sha256": "97977d8884bd33d2c747f3bcfb150eca589343c7cb8575805379e2de7f4a919c",
       "uploadedAt": "2026-12-17T02:14:47.375Z",
       "published": true
+    },
+    {
+      "id": "NM-099",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-099.jpg",
+      "sha256": "7dddf6faf2f44b61914f19645c00f8180f03ce46dfc0f130aa72ad7d9d4dd761",
+      "uploadedAt": "2026-12-17T02:15:50.893Z",
+      "published": true
+    },
+    {
+      "id": "NM-100",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-100.jpg",
+      "sha256": "df6789cf3d546435f00b931cbfbf43b31d9b7385a338ac2c68fa8eedfed84c93",
+      "uploadedAt": "2026-12-17T02:15:50.905Z",
+      "published": true
     }
   ]
 }
