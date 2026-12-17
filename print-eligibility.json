@@ -2234,6 +2234,32 @@
           "eligible": true
         }
       }
+    },
+    "NM-098": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
     }
   }
 }

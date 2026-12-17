@@ -343,6 +343,13 @@
       "sha256": "8e3f28d81b8a9a64e1b44a83ad55b98ceb42b2956e526ecd8e17c059081e27e2",
       "uploadedAt": "2026-10-24T04:59:01.913Z",
       "published": true
+    },
+    {
+      "id": "NM-098",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-098.jpg",
+      "sha256": "97977d8884bd33d2c747f3bcfb150eca589343c7cb8575805379e2de7f4a919c",
+      "uploadedAt": "2026-12-17T02:14:47.375Z",
+      "published": true
     }
   ]
 }
