@@ -399,6 +399,48 @@
       "sha256": "a9a6a90d89d4e0abd34009ae71843a2f9faddcb662c9ec9955e6645e1403b4c7",
       "uploadedAt": "2026-12-19T14:14:22.647Z",
       "published": true
+    },
+    {
+      "id": "NM-106",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-106.jpg",
+      "sha256": "d72fb7bbf5f417f928330bf305a09e1f881212b104fbfc9bff3baffb306b28d6",
+      "uploadedAt": "2026-12-19T14:17:34.968Z",
+      "published": true
+    },
+    {
+      "id": "NM-107",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-107.jpg",
+      "sha256": "6db1f27d9479872b9d8fdf8e6da88843000f7773b28c52dccaf8f2f7aaf32279",
+      "uploadedAt": "2026-12-19T14:17:34.974Z",
+      "published": true
+    },
+    {
+      "id": "NM-108",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-108.jpg",
+      "sha256": "2c59864db2fe61e79bcd6012fa5dd4be05f5e8e81be8582ddfa7cc0ae7321f5a",
+      "uploadedAt": "2026-12-19T14:17:34.979Z",
+      "published": true
+    },
+    {
+      "id": "NM-109",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-109.jpg",
+      "sha256": "ee536b5846c3218d8767275411599513ac3d0fe17230262b6471f5cf4abfc720",
+      "uploadedAt": "2026-12-19T14:17:35.023Z",
+      "published": true
+    },
+    {
+      "id": "NM-110",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-110.jpg",
+      "sha256": "f48db20fbae58f9338d01eeb837daec90b67cd4dcfa142351269df910ac43711",
+      "uploadedAt": "2026-12-19T14:17:35.027Z",
+      "published": true
+    },
+    {
+      "id": "NM-111",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-111.jpg",
+      "sha256": "5167d474cdf6f7f8f0668840e872444ce21d31b4418ca2a3e203f1fc5871914b",
+      "uploadedAt": "2026-12-19T14:17:35.035Z",
+      "published": true
     }
   ]
 }
