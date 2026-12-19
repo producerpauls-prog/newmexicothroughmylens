@@ -32,7 +32,7 @@ async function loadCatalog(){
     const response=await fetch(`${manifestUrl}?v=${Date.now()}`,{cache:'no-store'});
     if(response.ok){
       const manifest=await response.json();
-      const existing=new Set([...document.querySelectorAll('[data-photo]')].map(card=>card.dataset.photo));
+      const existing=new Set([...archiveGrid.querySelectorAll('[data-photo]')].map(card=>card.dataset.photo));
       for(const photo of manifest.photos||[]){
         const photoId=String(photo.id||'').toUpperCase();
         if(photo.published===false||!/^NM-\d{3,9}$/.test(photoId)||existing.has(photoId))continue;
