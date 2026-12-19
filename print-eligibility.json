@@ -2312,6 +2312,133 @@
           "eligible": true
         }
       }
+    },
+    "NM-101": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-102": {
+      "width": 3142,
+      "height": 2097,
+      "eligibleSizes": [
+        "8X10"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 262.1,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 131.1,
+          "cropLossPercent": 16.6,
+          "eligible": false
+        },
+        "20X30": {
+          "effectiveDpi": 104.7,
+          "cropLossPercent": 0.1,
+          "eligible": false
+        }
+      }
+    },
+    "NM-103": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-104": {
+      "width": 4174,
+      "height": 2785,
+      "eligibleSizes": [
+        "8X10",
+        "16X20"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 348.1,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 174.1,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 139.1,
+          "cropLossPercent": 0.1,
+          "eligible": false
+        }
+      }
+    },
+    "NM-105": {
+      "width": 4738,
+      "height": 3162,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 395.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 197.6,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 157.9,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
     }
   }
 }
