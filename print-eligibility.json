@@ -2594,6 +2594,361 @@
           "eligible": true
         }
       }
+    },
+    "NM-112": {
+      "width": 4608,
+      "height": 3456,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 432,
+          "cropLossPercent": 6.3,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 216,
+          "cropLossPercent": 6.3,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 153.6,
+          "cropLossPercent": 11.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-113": {
+      "width": 4608,
+      "height": 3456,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 432,
+          "cropLossPercent": 6.3,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 216,
+          "cropLossPercent": 6.3,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 153.6,
+          "cropLossPercent": 11.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-114": {
+      "width": 1034,
+      "height": 690,
+      "eligibleSizes": [],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 86.3,
+          "cropLossPercent": 16.6,
+          "eligible": false
+        },
+        "16X20": {
+          "effectiveDpi": 43.1,
+          "cropLossPercent": 16.6,
+          "eligible": false
+        },
+        "20X30": {
+          "effectiveDpi": 34.5,
+          "cropLossPercent": 0.1,
+          "eligible": false
+        }
+      }
+    },
+    "NM-115": {
+      "width": 4613,
+      "height": 3078,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 384.8,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 192.4,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 153.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-116": {
+      "width": 4598,
+      "height": 3068,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 383.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 191.8,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 153.3,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-117": {
+      "width": 3910,
+      "height": 2612,
+      "eligibleSizes": [
+        "8X10",
+        "16X20"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 326.5,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 163.3,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 130.3,
+          "cropLossPercent": 0.2,
+          "eligible": false
+        }
+      }
+    },
+    "NM-118": {
+      "width": 3910,
+      "height": 2612,
+      "eligibleSizes": [
+        "8X10",
+        "16X20"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 326.5,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 163.3,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 130.3,
+          "cropLossPercent": 0.2,
+          "eligible": false
+        }
+      }
+    },
+    "NM-119": {
+      "width": 3910,
+      "height": 2612,
+      "eligibleSizes": [
+        "8X10",
+        "16X20"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 326.5,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 163.3,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 130.3,
+          "cropLossPercent": 0.2,
+          "eligible": false
+        }
+      }
+    },
+    "NM-120": {
+      "width": 1846,
+      "height": 1233,
+      "eligibleSizes": [
+        "8X10"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 154.1,
+          "cropLossPercent": 16.5,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 77.1,
+          "cropLossPercent": 16.5,
+          "eligible": false
+        },
+        "20X30": {
+          "effectiveDpi": 61.5,
+          "cropLossPercent": 0.2,
+          "eligible": false
+        }
+      }
+    },
+    "NM-121": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-122": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-123": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-124": {
+      "width": 5227,
+      "height": 3488,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 436,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 218,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 174.2,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
+    },
+    "NM-125": {
+      "width": 6264,
+      "height": 4180,
+      "eligibleSizes": [
+        "8X10",
+        "16X20",
+        "20X30"
+      ],
+      "evaluations": {
+        "8X10": {
+          "effectiveDpi": 522.5,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "16X20": {
+          "effectiveDpi": 261.3,
+          "cropLossPercent": 16.6,
+          "eligible": true
+        },
+        "20X30": {
+          "effectiveDpi": 208.8,
+          "cropLossPercent": 0.1,
+          "eligible": true
+        }
+      }
     }
   }
 }

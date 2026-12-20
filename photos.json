@@ -441,6 +441,104 @@
       "sha256": "5167d474cdf6f7f8f0668840e872444ce21d31b4418ca2a3e203f1fc5871914b",
       "uploadedAt": "2026-12-19T14:17:35.035Z",
       "published": true
+    },
+    {
+      "id": "NM-112",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-112.jpg",
+      "sha256": "c871f2e79710fb9e8a8c1a0f4d0500e6e71df6d1f813d40c3728642ef7c1b427",
+      "uploadedAt": "2026-12-20T16:29:36.203Z",
+      "published": true
+    },
+    {
+      "id": "NM-113",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-113.jpg",
+      "sha256": "1c9389c521bc69bc935af0385ddf4b9f2d39417c0ca51bb81dfe55491b61ca2d",
+      "uploadedAt": "2026-12-20T16:29:36.214Z",
+      "published": true
+    },
+    {
+      "id": "NM-114",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-114.jpg",
+      "sha256": "d12b0b8fed70dd460b691e965567f6cac97ca2bc6a7355234fc75db718c7c073",
+      "uploadedAt": "2026-12-20T16:29:36.215Z",
+      "published": true
+    },
+    {
+      "id": "NM-115",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-115.jpg",
+      "sha256": "dd692532c2ff403870ecfab1146edd0bae6f9e58d86f4c8361e99477f6b1f402",
+      "uploadedAt": "2026-12-20T16:29:36.257Z",
+      "published": true
+    },
+    {
+      "id": "NM-116",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-116.jpg",
+      "sha256": "4f6816b477d104ef9828d02bd91c179f5e016d7e66247d3804946a0cc2fdaa73",
+      "uploadedAt": "2026-12-20T16:29:36.262Z",
+      "published": true
+    },
+    {
+      "id": "NM-117",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-117.jpg",
+      "sha256": "2fcd3732147a5a5fc278a0b2155c0fafb475d1a3521e16861a334b99a417a0b2",
+      "uploadedAt": "2026-12-20T16:29:36.266Z",
+      "published": true
+    },
+    {
+      "id": "NM-118",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-118.jpg",
+      "sha256": "ffd2ce6d850276ee92dc4e1a7c0874201cde7e792fbd869d9a9e613b532e088d",
+      "uploadedAt": "2026-12-20T16:29:36.269Z",
+      "published": true
+    },
+    {
+      "id": "NM-119",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-119.jpg",
+      "sha256": "dabddc0dec34bc27c5fd04c2c9f9d88f294cc4d0f0555ca5a91fdd4d3546d53e",
+      "uploadedAt": "2026-12-20T16:29:36.273Z",
+      "published": true
+    },
+    {
+      "id": "NM-120",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-120.jpg",
+      "sha256": "f130083d47023fc810d3faea11e22b058c125f46caa374ab35011d14c4b785da",
+      "uploadedAt": "2026-12-20T16:29:36.274Z",
+      "published": true
+    },
+    {
+      "id": "NM-121",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-121.jpg",
+      "sha256": "4cdf3bd7f8869e2b3f087587ac2288721a9b5481e458c04e5a43b570855379da",
+      "uploadedAt": "2026-12-20T16:29:36.316Z",
+      "published": true
+    },
+    {
+      "id": "NM-122",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-122.jpg",
+      "sha256": "030decbe88773574b48700e509ffa425344c2058a7841d958b85f9a85cc3b84f",
+      "uploadedAt": "2026-12-20T16:29:36.322Z",
+      "published": true
+    },
+    {
+      "id": "NM-123",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-123.jpg",
+      "sha256": "99b69fae7ae4eee1132edbd82b4532ad76ac701ae3d3a86d919fc3dd9094b666",
+      "uploadedAt": "2026-12-20T16:29:36.329Z",
+      "published": true
+    },
+    {
+      "id": "NM-124",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-124.jpg",
+      "sha256": "5903cc5110c6434bda3488becd32673b5a815f990c1e0ce2e86dd200dcf53a82",
+      "uploadedAt": "2026-12-20T16:29:36.335Z",
+      "published": true
+    },
+    {
+      "id": "NM-125",
+      "assetUrl": "https://raw.githubusercontent.com/producerpauls-prog/newmexicothroughmylens/main/print-assets/NM-125.jpg",
+      "sha256": "dffcbe4e1f1e0b7d859c0ff84571feb21448fb6f0c1afa84dc467cf8601e1530",
+      "uploadedAt": "2026-12-20T16:29:36.342Z",
+      "published": true
     }
   ]
 }
