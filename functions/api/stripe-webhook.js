@@ -31,7 +31,13 @@ export async function onRequestPost(context) {
   if (session.metadata?.kind === 'digital-v1') return text('Digital purchase: no print fulfillment', 200);
   const photoNumber = getPhotoNumber(session);
   if (!photoNumber) return text('No Photo Number; manual fulfillment required', 200);
-  const paidSize = PRICE_TO_SIZE[session.amount_subtotal];
+  // New payment links carry a size alongside their approved price. Keep the
+  // original amount mapping for checkout sessions created before repricing.
+  const currentPrices = { '8X10': 10000, '16X20': 17500, '20X30': 27500 };
+  const taggedSize = session.metadata?.printSize;
+  const paidSize = session.metadata?.pricingVersion === '2026-12'
+    ? (currentPrices[taggedSize] === session.amount_subtotal ? taggedSize : null)
+    : PRICE_TO_SIZE[session.amount_subtotal];
   if (!paidSize) return text('Unable to determine paid print size; manual fulfillment required', 200);
   const referencedSize = parseSizeFromReference(session.client_reference_id);
   if (referencedSize && referencedSize !== paidSize) return text('Checkout reference does not match the paid print size; manual fulfillment required', 200);
